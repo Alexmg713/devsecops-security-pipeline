@@ -1,0 +1,10 @@
+rules:
+  - id: lab-sql-injection
+    languages: [python]
+    severity: ERROR
+    message: "Posible SQL Injection. Utilizar consultas parametrizadas."
+    patterns:
+      - pattern: |
+          $QUERY = f"..."
+          ...
+          $CURSOR.execute($QUERY)

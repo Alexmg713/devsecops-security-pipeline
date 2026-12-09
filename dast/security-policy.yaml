@@ -1,0 +1,4 @@
+dast:
+  block: [High, Medium]
+  warn: [Low]
+  report: [Informational]
