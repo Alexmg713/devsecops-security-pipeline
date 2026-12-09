@@ -1,0 +1,49 @@
+env:
+  # Limitar el contexto a nuestra aplicacion local.
+  contexts:
+    - name: devsecops-app
+      urls:
+        - http://127.0.0.1:5000
+
+  # Detener la automatizacion si se produce un error.
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    continueOnFailure: false
+    progressToStdout: true
+
+jobs:
+  # Configurar el analisis pasivo.
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+  # Comprobar la disponibilidad de nuestra aplicacion local.
+  - type: requestor
+    requests:
+      - url: http://127.0.0.1:5000/
+        name: Catalogo
+        method: GET
+        responseCode: 200
+
+      - url: http://127.0.0.1:5000/health
+        name: Disponibilidad
+        method: GET
+        responseCode: 200
+
+      - url: http://127.0.0.1:5000/no-existe
+        name: Gestion de errores
+        method: GET
+        responseCode: 404
+
+  # Esperar a que termine el procesamiento pasivo.
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  # Generar un informe JSON para el evaluador Python.
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /home/kali/DevSecOps-v02/reports
+      reportFile: zap-report.json
+      reportTitle: DevSecOps Security Report

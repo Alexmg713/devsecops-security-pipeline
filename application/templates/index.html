@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSecOps Lab</title>
+</head>
+<body>
+
+    <!-- Identificación de la aplicación -->
+    <h1>DevSecOps Security Pipeline</h1>
+    <p>Aplicación de prueba - v0.2</p>
+
+    <h2>Catálogo de productos</h2>
+
+    <!-- Mostramos los productos recibidos desde Flask -->
+    <ul>
+        {% for producto in productos %}
+        <li>
+            {{ producto.nombre }} - {{ producto.precio }} €
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
