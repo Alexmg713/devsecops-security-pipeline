@@ -1,0 +1,31 @@
+# Politica central de seguridad - v0.2.
+
+# Deteccion de credenciales y secretos.
+secrets:
+  block_on_detection: true
+
+# Analisis estatico del codigo fuente.
+sast:
+  block_on_detection: true
+
+# Analisis de dependencias.
+sca:
+  block: [HIGH, CRITICAL]
+
+# Analisis de configuraciones inseguras.
+iac:
+  block: [HIGH, CRITICAL]
+
+# Analisis de informes DAST.
+dast:
+  block: [High, Medium]
+  warn: [Low]
+  report: [Informational]
+
+# Analisis de imagenes Docker.
+containers:
+  block: [HIGH, CRITICAL]
+
+# Bloquear ante errores de ejecucion.
+execution:
+  fail_closed: true

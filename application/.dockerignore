@@ -1,0 +1,21 @@
+# Entornos virtuales de Python.
+.venv/
+venv/
+
+# Cache y archivos compilados.
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciales y variables de entorno.
+.env
+.env.*
+*.pem
+*.key
+
+# Archivos de control de versiones.
+.git/
+
+# Pruebas y archivos temporales.
+tests/
+*.log
