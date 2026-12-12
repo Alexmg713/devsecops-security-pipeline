@@ -1,65 +1,71 @@
 # DevSecOps Security Pipeline
 
-**v0.1 · Educational prototype · Local security gate**
+**v0.2.0 | Educational prototype | Local Security Gate**
 
-Proyecto de portfolio de ciberseguridad centrado en automatizar controles de seguridad antes del despliegue. Realizado en un laboratorio aislado con Kali Linux, Git y Docker.
+Proyecto de portfolio de ciberseguridad orientado a la
+automatizacion de controles de seguridad en aplicaciones.
 
 ## Objetivo
 
-Centralizar seis controles defensivos. Si falla cualquiera, el script termina con código `1`; si todos se superan, termina con `0`. En esta versión los controles analizan ejemplos independientes: **el resultado no autoriza un despliegue real**.
+Centralizar controles defensivos para identificar riesgos
+antes del despliegue de aplicaciones desarrolladas con IA.
 
-```mermaid
-flowchart TD
-  A[Ejemplos de laboratorio] --> B[Security Gate local]
-  B --> C[Gitleaks: secretos]
-  B --> D[Semgrep: SAST]
-  B --> E[Trivy: SCA e IaC]
-  B --> F[ZAP: informe pasivo]
-  B --> G[Trivy: imagen Docker]
-  C --> H[Decisión agregada]
-  D --> H
-  E --> H
-  F --> H
-  G --> H
-  H --> I[Resultado de laboratorio: 0 o 1]
-```
+## Controles implementados
 
-| Control | Herramienta | Política |
-|---|---|---|
-| Secret scanning | Gitleaks | Bloquear secretos en archivos e historial Git |
-| SAST | Semgrep | Bloquear coincidencias con una regla local de SQL inseguro |
-| SCA | Trivy | Bloquear HIGH y CRITICAL |
-| IaC | Trivy | Bloquear HIGH y CRITICAL |
-| DAST | OWASP ZAP + Python | Evaluar informe pasivo; bloquear Medium y High |
-| Container security | Trivy | Bloquear HIGH y CRITICAL, incluidas las no corregibles |
+| Control | Herramienta |
+|---|---|
+| Secret scanning | Gitleaks |
+| SAST | Semgrep |
+| SCA | Trivy |
+| IaC | Trivy |
+| Evaluacion DAST | OWASP ZAP + Python |
+| Container security | Trivy |
+| Pruebas funcionales | Python unittest |
 
-## Resultados
+## Mejoras de la v0.2
 
-En diciembre de 2026 se realizaron siete laboratorios en máquinas virtuales. Se validaron el bloqueo y la aprobación simulada del script maestro. Véase [resultados y limitaciones](docs/RESULTADOS.md). Este paquete reconstruye y adapta los ejemplos a rutas portables; no es una copia directa de la máquina virtual.
+- Integracion de una aplicacion Flask.
+- Politica central de seguridad mediante YAML.
+- Validacion de la politica de seguridad.
+- Comportamiento fail-closed.
+- Evaluacion de informes DAST.
+- Verificacion de integridad mediante SHA-256.
+- Investigacion documentada de vulnerabilidades.
+- Procedimiento de gestion de excepciones.
 
-## Ejecución
+## Resultados verificados
 
-Requisitos: Linux, Bash, Git, Python 3 con PyYAML, Gitleaks, Semgrep, Trivy y acceso a Docker. Instala las herramientas desde sus fuentes oficiales. No ejecutes todo como root. No instales las dependencias del ejemplo solo para escanearlas. Ejecuta desde un clon Git inicializado, con las herramientas en PATH y una imagen Alpine local disponible:
+- Cinco pruebas funcionales superadas.
+- Bloqueo ante informes DAST invalidos.
+- Bloqueo ante severidades Medium y High en DAST.
+- Deteccion de modificaciones en evidencias.
+- Bloqueo ante una politica de seguridad invalida.
+- Contenedor ejecutado con usuario no root.
 
-```bash
-python3 -m unittest discover -s tests -v
-bash security-gate.sh --demo
-```
+## Estado actual
 
-`--demo` usa un informe DAST sintético. No es una autorización de publicación. La imagen `alpine:latest` reproduce la demostración histórica y no constituye una recomendación de producción. Los hallazgos de los escáneres pueden variar.
+El Security Gate mantiene el bloqueo por vulnerabilidades
+pendientes en la imagen Docker.
 
-Para evaluar un informe pasivo real ya exportado de ZAP y una imagen local propia:
+El proyecto es un laboratorio educativo y no constituye
+una autorizacion de despliegue en produccion.
 
-```bash
-bash security-gate.sh --report /ruta/al/informe.json --image mi-imagen:version
-```
+## Documentacion
 
-El informe debe proceder de una revisión real, reciente y autorizada. La v0.1 no acredita esa procedencia ni la cobertura. El evaluador rechaza informes sin sitios o sin alertas; un informe legítimo con cero alertas necesita revisión manual hasta implementar validación de cobertura. No subir informes reales al repositorio.
+- [Incidencias](docs/INCIDENCIAS.md)
+- [Gestion de excepciones](docs/EXCEPCIONES.md)
+- [Limitaciones](docs/LIMITACIONES.md)
 
-## Próxima versión
+## Proxima version: v0.3
 
-Consulta la [hoja de ruta](docs/ROADMAP.md). No existe todavía CI/CD ni una aplicación común para los seis controles. Las pruebas de esta distribución utilizan datos sintéticos y sustitutos de escáneres, no sustituyen ejecutar los escáneres reales.
+- Ejecucion individual de controles.
+- Diagnostico detallado de resultados.
+- Distincion entre vulnerabilidades y errores de ejecucion.
+- Informes individuales.
+- Medicion de tiempos.
+- Mejora de la trazabilidad.
 
 ## Uso responsable
 
-Proyecto exclusivamente educativo y defensivo, sobre código, imágenes y entornos propios o autorizados. No contiene credenciales reales, informes privados ni cargas de explotación. Las herramientas de terceros conservan sus licencias.
+Proyecto exclusivamente educativo y defensivo,
+destinado a entornos propios o autorizados.
