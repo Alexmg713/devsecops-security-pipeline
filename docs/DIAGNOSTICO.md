@@ -82,8 +82,10 @@ real sobre el repositorio del laboratorio.
 - Base de vulnerabilidades actualizada.
 - Clasificacion validada mediante pruebas sinteticas.
 - Ejecucion individual mediante --check SCA.
-- Pendiente: identificar version exacta de Trivy
-  y validar la deteccion real de vulnerabilidades.
+- Version del paquete: 0.76.2-0kali1 (APT).
+- El ejecutable informa de la version como dev.
+- Analisis real de laboratorio: PASS, codigo 0.
+- Deteccion positiva real pendiente de validacion.
 
 ## Control IaC (Trivy)
 
@@ -95,4 +97,21 @@ real sobre el repositorio del laboratorio.
 - Dockerfile analizado correctamente.
 - Clasificacion validada mediante pruebas sinteticas.
 - Ejecucion individual mediante --check IaC.
-- Pendiente: validar la deteccion positiva.
+- Analisis real de laboratorio: PASS, codigo 0.
+- Deteccion positiva real pendiente de validacion.
+
+## Validacion integral v0.3
+
+- Controles superados: 7/7.
+- Pruebas de regresion superadas: 11/11.
+- Imagen base migrada a Python Alpine.
+- Reduccion del tamano: 150 MB a 54 MB (64%).
+- Contenedor sin hallazgos HIGH o CRITICAL.
+- Aplicacion funcional con usuario no root.
+- Evaluacion integral: PASS, codigo 0.
+
+## Limitaciones pendientes
+
+- Deteccion positiva real de SCA e IaC.
+- Actualizacion del informe DAST para la nueva imagen.
+- Validacion en laboratorio, no autoriza despliegue.

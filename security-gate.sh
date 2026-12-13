@@ -1,4 +1,4 @@
-wControl individual pendiente#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Local educational gate. No deployment, no active network scanning.
 set -u
 BASE="$(cd -- "$(dirname -- "$0")" && pwd)" || exit 1
@@ -64,10 +64,6 @@ else
             ;;
     esac
 
-if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" && "$SELECTED" != "SAST" && "$SELECTED" != "SCA" && "$SELECTED" != "IaC" ]]; then
-    echo "[ERROR] Control individual pendiente de validacion."
-    exit 1
-fi
 fi
 
 echo "[LAB] Evaluacion de seguridad v0.3."
@@ -115,7 +111,7 @@ run_check() {
 if [[ $rc -eq 0 ]]; then
     state="PASS"
     echo "[OK] $label"
-elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" || "$label" == "SCA" || "$label" == "IaC" ) && $rc -eq 10 ]] ||
+elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" || "$label" == "SCA" || "$label" == "IaC" || "$label" == "CONTENEDORES" ) && $rc -eq 10 ]] ||
      [[ "$label" == "SAST" && $rc -eq 1 ]]; then
     state="FAIL"
     echo "[FAIL] $label"
@@ -178,7 +174,7 @@ container_check() {
 
     # Analizar vulnerabilidades de la imagen.
     sudo trivy image --image-src docker --scanners vuln \
-        --severity HIGH,CRITICAL --exit-code 1 "$IMAGE"
+        --severity HIGH,CRITICAL --exit-code 10 "$IMAGE"
 }
 
 # Ejecutar las pruebas funcionales y de seguridad.

@@ -1,5 +1,5 @@
 # Imagen base reducida con Python 3.14.
-FROM python:3.14-slim
+FROM python:3.14-alpine
 
 # Directorio de trabajo dentro del contenedor.
 WORKDIR /app
@@ -9,11 +9,12 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 # Crear un usuario sin privilegios administrativos.
-RUN groupadd -r appuser && useradd -r -g appuser appuser
+RUN addgroup -S appuser && adduser -S -G appuser appuser
 
 # Copiar e instalar las dependencias de la aplicación.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    && python -m pip uninstall -y pip
 
 # Copiar únicamente los archivos necesarios.
 COPY --chown=appuser:appuser app.py .
