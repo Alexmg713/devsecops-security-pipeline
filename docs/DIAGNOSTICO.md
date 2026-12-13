@@ -71,3 +71,16 @@ real sobre el repositorio del laboratorio.
 - Exclusiones predeterminadas de tests y cache.
 - Clasificacion validada mediante pruebas sinteticas.
 - Ejecucion individual mediante --check SAST.
+
+## Control SCA (Trivy)
+
+- Analisis de dependencias de la aplicacion.
+- Severidades evaluadas: HIGH y CRITICAL.
+- 0: PASS. Sin hallazgos de dichas severidades.
+- 10: FAIL. Vulnerabilidades detectadas.
+- Otros codigos: ERROR. Fallo tecnico.
+- Base de vulnerabilidades actualizada.
+- Clasificacion validada mediante pruebas sinteticas.
+- Ejecucion individual mediante --check SCA.
+- Pendiente: identificar version exacta de Trivy
+  y validar la deteccion real de vulnerabilidades.
