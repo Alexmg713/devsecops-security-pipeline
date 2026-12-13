@@ -61,3 +61,13 @@ Clasificacion verificada mediante pruebas sinteticas.
 Validado mediante pruebas sintéticas y ejecución
 real sobre el repositorio del laboratorio.
 
+## Control SAST (Semgrep)
+
+- Version: 1.188.0.
+- 0: PASS. Sin hallazgos.
+- 1: FAIL. Hallazgos detectados.
+- Otros codigos: ERROR. Fallo tecnico.
+- 151 reglas de Python ejecutadas.
+- Exclusiones predeterminadas de tests y cache.
+- Clasificacion validada mediante pruebas sinteticas.
+- Ejecucion individual mediante --check SAST.

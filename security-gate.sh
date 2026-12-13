@@ -64,10 +64,10 @@ else
             ;;
     esac
 
-    if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" ]]; then
-        echo "[ERROR] Control individual pendiente de validacion."
-        exit 1
-    fi
+    if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" && "$SELECTED" != "SAST" ]]; then
+    echo "[ERROR] Control individual pendiente de validacion."
+    exit 1
+fi
 fi
 
 echo "[LAB] Evaluacion de seguridad v0.3."
@@ -115,7 +115,8 @@ run_check() {
 if [[ $rc -eq 0 ]]; then
     state="PASS"
     echo "[OK] $label"
-elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" ) && $rc -eq 10 ]]; then
+elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" ) && $rc -eq 10 ]] ||
+     [[ "$label" == "SAST" && $rc -eq 1 ]]; then
     state="FAIL"
     echo "[FAIL] $label"
     FAILED=1
