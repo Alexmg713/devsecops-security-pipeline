@@ -1,0 +1,48 @@
+# Estados de diagnostico - v0.3
+
+- PASS: Control superado.
+- FAIL: Incumplimiento de seguridad detectado.
+- ERROR: Error tecnico o resultado no verificable.
+- SKIPPED: Control no ejecutado.
+
+## Reglas de seguridad
+
+- FAIL y ERROR mantienen el bloqueo.
+- SKIPPED no acredita que un control se haya superado.
+- Una evaluacion parcial no sustituye la completa.
+- Los resultados desconocidos mantienen el bloqueo.
+
+## Clasificacion de resultados
+
+- PASS: ejecucion correcta y control superado.
+- FAIL: incumplimiento de seguridad confirmado.
+- ERROR: fallo tecnico o resultado no verificable.
+- SKIPPED: control no ejecutado.
+
+## Reglas de interpretacion
+
+- Los codigos de salida dependen de cada herramienta.
+- Un codigo distinto de cero no implica necesariamente
+  una vulnerabilidad.
+- Los resultados ambiguos se clasifican como ERROR.
+- FAIL y ERROR mantienen el bloqueo de seguridad.
+
+## Versiones verificadas
+
+- Gitleaks: 8.26.0-1+b1.
+- Trivy: 0.76.2-0kali1.
+- Semgrep: 1.188.0.
+- Python: 3.14.10.
+
+Las versiones de Gitleaks y Trivy se han obtenido
+mediante el gestor de paquetes dpkg.
+
+## Codigos de salida DAST
+
+- 0: PASS. Politica superada.
+- 10: FAIL. Incumplimiento de seguridad.
+- 1: ERROR. Error tecnico capturado.
+- Otros codigos: ERROR.
+
+FAIL y ERROR mantienen el bloqueo global.
+Clasificacion verificada mediante pruebas sinteticas.

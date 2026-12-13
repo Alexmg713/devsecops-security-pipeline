@@ -33,7 +33,7 @@ def evaluate(report, policy):
             blocked |= risk in policy["block"]
     if count == 0:
         raise ValueError("No alerts; coverage not independently verified")
-    return 1 if blocked else 0
+    return 10 if blocked else 0
 
 
 def main():

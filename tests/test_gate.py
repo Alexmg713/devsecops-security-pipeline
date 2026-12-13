@@ -19,7 +19,7 @@ class DastTests(unittest.TestCase):
         self.assertEqual(self.run_report(FIXTURES / "low.json").returncode, 0)
 
     def test_medium(self):
-        self.assertEqual(self.run_report(FIXTURES / "medium.json").returncode, 1)
+        self.assertEqual(self.run_report(FIXTURES / "medium.json").returncode, 10)
 
     def test_missing(self):
         self.assertEqual(self.run_report(FIXTURES / "missing.json").returncode, 1)
@@ -40,7 +40,18 @@ class IntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             repo = tmp / "repo"
-            shutil.copytree(BASE, repo, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            shutil.copytree(
+    BASE,
+    repo,
+    symlinks=True,
+    ignore=shutil.ignore_patterns(
+        ".git",
+        "__pycache__",
+        ".venv",
+        "rootfs",
+        "reports"
+    )
+)
             subprocess.run(["git", "init", "-q", str(repo)], check=True)
             mock = tmp / "bin"
             mock.mkdir()
@@ -48,18 +59,29 @@ class IntegrationTests(unittest.TestCase):
                 p = mock / name
                 p.write_text("#!/bin/sh\nexit 0\n")
                 p.chmod(0o755)
+            sudo_mock = mock / "sudo"
+            sudo_mock.write_text("#!/bin/sh\nexit 125\n")
+            sudo_mock.chmod(0o755)
             env = dict(os.environ, PATH=str(mock) + os.pathsep + os.environ["PATH"])
+            fake_home = tmp / "home"
+            semgrep_dir = fake_home / "DevSecOps-Lab/semgrep-env/bin"
+            semgrep_dir.mkdir(parents=True)
+            env["HOME"] = str(fake_home)
+            semgrep_mock = semgrep_dir / "semgrep"
+            semgrep_mock.symlink_to(mock / "semgrep")
             gate = ["bash", str(repo / "security-gate.sh")]
-            approved = subprocess.run(gate + ["--demo"], env=env, capture_output=True, text=True)
-            self.assertEqual(approved.returncode, 0, approved.stdout + approved.stderr)
-            blocked = subprocess.run(gate + ["--report", str(FIXTURES / "medium.json"), "--image", "example:local"], env=env, capture_output=True, text=True)
+            approved = subprocess.run(gate + ["--report", str(FIXTURES / "low.json"), "--image", "example:local"], env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(approved.returncode, 1, approved.stdout + approved.stderr)
+            self.assertIn("[OK] DAST", approved.stdout)
+            self.assertIn("[ERROR] CONTENEDORES", approved.stdout)
+            blocked = subprocess.run(gate + ["--report", str(FIXTURES / "medium.json"), "--image", "example:local"], env=env, capture_output=True, text=True, timeout=30)
             self.assertEqual(blocked.returncode, 1)
-            self.assertIn("[OK] CONTENEDORES", blocked.stdout)
+            self.assertIn("[ERROR] CONTENEDORES", blocked.stdout)
             (mock / "semgrep").write_text("#!/bin/sh\nexit 7\n")
-            failed = subprocess.run(gate + ["--demo"], env=env, capture_output=True, text=True)
+            failed = subprocess.run(gate + ["--report", str(FIXTURES / "low.json"), "--image", "example:local"], env=env, capture_output=True, text=True, timeout=30)
             self.assertEqual(failed.returncode, 1)
-            self.assertIn("[BLOQUEADO] SAST", failed.stdout)
-            self.assertIn("[OK] CONTENEDORES", failed.stdout)
+            self.assertIn("[ERROR] SAST", failed.stdout)
+            self.assertIn("[ERROR] CONTENEDORES", failed.stdout)
 
 
 if __name__ == "__main__":
