@@ -64,7 +64,7 @@ else
             ;;
     esac
 
-if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" && "$SELECTED" != "SAST" && "$SELECTED" != "SCA" ]]; then
+if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" && "$SELECTED" != "SAST" && "$SELECTED" != "SCA" && "$SELECTED" != "IaC" ]]; then
     echo "[ERROR] Control individual pendiente de validacion."
     exit 1
 fi
@@ -115,7 +115,7 @@ run_check() {
 if [[ $rc -eq 0 ]]; then
     state="PASS"
     echo "[OK] $label"
-elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" || "$label" == "SCA" ) && $rc -eq 10 ]] ||
+elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" || "$label" == "SCA" || "$label" == "IaC" ) && $rc -eq 10 ]] ||
      [[ "$label" == "SAST" && $rc -eq 1 ]]; then
     state="FAIL"
     echo "[FAIL] $label"
@@ -191,7 +191,7 @@ run_check SAST "$HOME/DevSecOps-Lab/semgrep-env/bin/semgrep" scan --config p/pyt
 # Analizar las dependencias de la aplicacion Flask.
 run_check SCA trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 10 "$BASE/application"
 # Analizar configuraciones inseguras de la aplicacion.
-run_check IaC trivy config --severity HIGH,CRITICAL --exit-code 1 "$BASE/application"
+run_check IaC trivy config --severity HIGH,CRITICAL --exit-code 10 "$BASE/application"
 # Evaluar el informe DAST con la politica central.
 run_check DAST python "$BASE/dast/security-check.py" "$REPORT" --policy "$BASE/config/security-policy.yaml"
 run_check CONTENEDORES container_check

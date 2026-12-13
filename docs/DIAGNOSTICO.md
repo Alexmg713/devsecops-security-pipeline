@@ -84,3 +84,15 @@ real sobre el repositorio del laboratorio.
 - Ejecucion individual mediante --check SCA.
 - Pendiente: identificar version exacta de Trivy
   y validar la deteccion real de vulnerabilidades.
+
+## Control IaC (Trivy)
+
+- Analisis de configuraciones inseguras.
+- Severidades evaluadas: HIGH y CRITICAL.
+- 0: PASS. Sin hallazgos de dichas severidades.
+- 10: FAIL. Configuraciones inseguras detectadas.
+- Otros codigos: ERROR. Fallo tecnico.
+- Dockerfile analizado correctamente.
+- Clasificacion validada mediante pruebas sinteticas.
+- Ejecucion individual mediante --check IaC.
+- Pendiente: validar la deteccion positiva.
