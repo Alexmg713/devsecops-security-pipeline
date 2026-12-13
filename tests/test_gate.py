@@ -76,6 +76,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn("[ERROR] CONTENEDORES", approved.stdout)
             blocked = subprocess.run(gate + ["--report", str(FIXTURES / "medium.json"), "--image", "example:local"], env=env, capture_output=True, text=True, timeout=30)
             self.assertEqual(blocked.returncode, 1)
+            self.assertIn("[FAIL] DAST", blocked.stdout)
             self.assertIn("[ERROR] CONTENEDORES", blocked.stdout)
             (mock / "semgrep").write_text("#!/bin/sh\nexit 7\n")
             failed = subprocess.run(gate + ["--report", str(FIXTURES / "low.json"), "--image", "example:local"], env=env, capture_output=True, text=True, timeout=30)
@@ -83,6 +84,31 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn("[ERROR] SAST", failed.stdout)
             self.assertIn("[ERROR] CONTENEDORES", failed.stdout)
 
+class SummaryTests(unittest.TestCase):
+    def test_all_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "results.csv"
+            controls = [
+                "PRUEBAS", "SECRETOS", "SAST", "SCA",
+                "IaC", "DAST", "CONTENEDORES"
+            ]
+
+            report.write_text(
+                "control,estado,codigo_salida,duracion_segundos\n"
+                + "".join(f"{c},PASS,0,1\n" for c in controls)
+            )
+
+            result = subprocess.run(
+                [sys.executable,
+                 str(BASE / "diagnostics/summary.py"),
+                 str(report), "--full"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+
+            self.assertEqual(result.returncode, 0)
+            self.assertIn("PASS: 7", result.stdout)
 
 if __name__ == "__main__":
     unittest.main()
