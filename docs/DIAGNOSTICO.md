@@ -46,3 +46,18 @@ mediante el gestor de paquetes dpkg.
 
 FAIL y ERROR mantienen el bloqueo global.
 Clasificacion verificada mediante pruebas sinteticas.
+
+## Control SECRETOS (Gitleaks)
+
+- 0: PASS. Sin secretos detectados.
+- 10: FAIL. Secretos detectados.
+- Otros códigos: ERROR. Fallo técnico.
+- Análisis de archivos actuales e historial Git.
+- Descubrimiento automático de nuevos archivos.
+- Exclusiones en raíz: .git, .venv y rootfs.
+- FAIL y ERROR mantienen el bloqueo global.
+- Ejecución individual mediante --check SECRETOS.
+
+Validado mediante pruebas sintéticas y ejecución
+real sobre el repositorio del laboratorio.
+

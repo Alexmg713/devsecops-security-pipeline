@@ -64,7 +64,7 @@ else
             ;;
     esac
 
-    if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" ]]; then
+    if [[ "$SELECTED" != "PRUEBAS" && "$SELECTED" != "DAST" && "$SELECTED" != "SECRETOS" ]]; then
         echo "[ERROR] Control individual pendiente de validacion."
         exit 1
     fi
@@ -115,7 +115,7 @@ run_check() {
 if [[ $rc -eq 0 ]]; then
     state="PASS"
     echo "[OK] $label"
-elif [[ "$label" == "DAST" && $rc -eq 10 ]]; then
+elif [[ ( "$label" == "DAST" || "$label" == "SECRETOS" ) && $rc -eq 10 ]]; then
     state="FAIL"
     echo "[FAIL] $label"
     FAILED=1
@@ -134,9 +134,41 @@ fi
 }
 
 secret_check() {
-    git -C "$BASE" rev-parse --is-inside-work-tree >/dev/null &&
-    gitleaks dir "$BASE" --redact --exit-code 1 &&
-    gitleaks git "$BASE" --redact --exit-code 1
+    local target
+    local rc=0
+    local result=0
+
+    git -C "$BASE" rev-parse --is-inside-work-tree >/dev/null || return 1
+
+    for target in "$BASE"/* "$BASE"/.[!.]* "$BASE"/..?*; do
+        [[ -e "$target" ]] || continue
+
+        case "${target##*/}" in
+            .git|.venv|rootfs)
+                continue
+                ;;
+        esac
+
+        rc=0
+        gitleaks dir "$target" --redact --exit-code 10 || rc=$?
+
+        case "$rc" in
+            0) ;;
+            10) result=10 ;;
+            *) return 1 ;;
+        esac
+    done
+
+    rc=0
+    gitleaks git "$BASE" --redact --exit-code 10 || rc=$?
+
+    case "$rc" in
+        0) ;;
+        10) result=10 ;;
+        *) return 1 ;;
+    esac
+
+    return "$result"
 }
 
 container_check() {
