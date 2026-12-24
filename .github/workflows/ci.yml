@@ -6,9 +6,12 @@ on:
   push:
     branches:
       - develop-v0.4
+
+  # Validar los cambios antes de integrarlos.
   pull_request:
     branches:
       - main
+      - develop-v0.4
 
 # Limitar los permisos a lectura.
 permissions:
