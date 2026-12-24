@@ -5,7 +5,7 @@ name: DevSecOps CI
 on:
   push:
     branches:
-      - develop-v0.4
+      - test/ci-health
   pull_request:
     branches:
       - main
