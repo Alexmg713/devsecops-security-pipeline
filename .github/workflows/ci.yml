@@ -1,0 +1,60 @@
+# Nombre del workflow.
+name: DevSecOps CI
+
+# Eventos que activan la automatización.
+on:
+  push:
+    branches:
+      - develop-v0.4
+  pull_request:
+    branches:
+      - main
+
+# Limitar los permisos a lectura.
+permissions:
+  contents: read
+
+# Trabajos automatizados.
+jobs:
+  validation:
+    name: Validacion del entorno y pruebas
+
+    # Máquina virtual de GitHub.
+    runs-on: ubuntu-24.04
+
+    # Tiempo máximo de ejecución.
+    timeout-minutes: 10
+
+    steps:
+      # Descargar el repositorio.
+      - name: Descargar repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      # Configurar Python.
+      - name: Configurar Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+
+      # Instalar y comprobar dependencias.
+      - name: Instalar dependencias
+        run: |
+          python -m pip install -r application/requirements.txt
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+
+      # Verificar la sintaxis de los scripts.
+      - name: Validar sintaxis Bash
+        run: |
+          bash -n security-gate.sh
+          bash -n ci/check-docker.sh
+
+      # Comprobar el servicio Docker.
+      - name: Comprobar Docker
+        run: bash ci/check-docker.sh
+
+      # Ejecutar las pruebas funcionales.
+      - name: Ejecutar pruebas funcionales
+        run: bash security-gate.sh --check PRUEBAS

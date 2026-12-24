@@ -1,0 +1,5 @@
+# Dependencias adicionales del pipeline CI/CD.
+
+# Permite interpretar y validar las politicas
+# de seguridad definidas en formato YAML.
+PyYAML==6.0.4

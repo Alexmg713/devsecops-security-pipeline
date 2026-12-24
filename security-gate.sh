@@ -183,7 +183,9 @@ run_check PRUEBAS python -m unittest discover -s application/tests -v
 
 run_check SECRETOS secret_check
 # Analizar el codigo fuente de la aplicacion Flask.
-run_check SAST "$HOME/DevSecOps-Lab/semgrep-env/bin/semgrep" scan --config p/python --error --strict --no-git-ignore "$BASE/application"
+# Analizar el codigo fuente utilizando Semgrep
+# disponible en el PATH del entorno de ejecucion.
+run_check SAST semgrep scan --config p/python --error --strict --no-git-ignore "$BASE/application"
 # Analizar las dependencias de la aplicacion Flask.
 run_check SCA trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 10 "$BASE/application"
 # Analizar configuraciones inseguras de la aplicacion.
