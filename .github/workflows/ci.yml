@@ -75,4 +75,3 @@ jobs:
       # Comprobar la logica de decision del Security Gate.
       - name: Ejecutar pruebas de regresion del Security Gate
         run: python -m unittest discover -s tests -p 'test_gate.py' -v
-
