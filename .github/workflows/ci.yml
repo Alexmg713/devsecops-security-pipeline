@@ -72,3 +72,7 @@ jobs:
           path: reports/diagnostics/results-*.csv
           retention-days: 14
           if-no-files-found: error
+      # Comprobar la logica de decision del Security Gate.
+      - name: Ejecutar pruebas de regresion del Security Gate
+        run: python -m unittest discover -s tests -p 'test_gate.py' -v
+
