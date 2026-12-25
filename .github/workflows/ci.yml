@@ -74,4 +74,19 @@ jobs:
           if-no-files-found: error
       # Comprobar la logica de decision del Security Gate.
       - name: Ejecutar pruebas de regresion del Security Gate
-        run: python -m unittest discover -s tests -p 'test_gate.py' -v
+        id: regresion
+        if: ${{ !cancelled() && steps.pruebas.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_gate.py' -v 2>&1 | tee "$RUNNER_TEMP/regresion.txt"
+
+      # Conservar el informe incluso si falla la regresion.
+      - name: Guardar informe de regresion
+        if: ${{ !cancelled() && steps.regresion.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regresion-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/regresion.txt
+          retention-days: 14
+          if-no-files-found: error
