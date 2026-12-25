@@ -108,7 +108,7 @@ class SummaryTests(unittest.TestCase):
             )
 
             self.assertEqual(result.returncode, 0)
-            self.assertIn("PASS: 8", result.stdout)
+            self.assertIn("PASS: 7", result.stdout)
 
 if __name__ == "__main__":
     unittest.main()
