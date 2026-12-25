@@ -44,7 +44,7 @@ def index():
 @app.get("/health")
 def health():
     """Permite comprobar la disponibilidad de la aplicación."""
-    return jsonify({"status": "ok"}), 200
+    return jsonify({"status": "mantenimiento"}), 200
 
 
 @app.errorhandler(404)
