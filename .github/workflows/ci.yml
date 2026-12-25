@@ -60,4 +60,15 @@ jobs:
 
       # Ejecutar las pruebas funcionales.
       - name: Ejecutar pruebas funcionales
+        id: pruebas
         run: bash security-gate.sh --check PRUEBAS
+
+      # Conservar los informes de diagnostico.
+      - name: Guardar informes de diagnostico
+        if: ${{ !cancelled() && steps.pruebas.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: diagnostico-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/diagnostics/results-*.csv
+          retention-days: 14
+          if-no-files-found: error
