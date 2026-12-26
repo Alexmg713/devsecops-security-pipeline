@@ -1,71 +1,82 @@
 # DevSecOps Security Pipeline
 
-**v0.2.0 | Educational prototype | Local Security Gate**
+**v0.4 en desarrollo | GitHub Actions | Security Gate**
 
-Proyecto de portfolio de ciberseguridad orientado a la
-automatizacion de controles de seguridad en aplicaciones.
+Laboratorio educativo de ciberseguridad orientado a
+automatizar controles de seguridad antes del despliegue
+de aplicaciones desarrolladas con IA.
 
 ## Objetivo
 
-Centralizar controles defensivos para identificar riesgos
-antes del despliegue de aplicaciones desarrolladas con IA.
+Reducir el riesgo de integrar cambios defectuosos
+mediante controles automatizados, pruebas funcionales
+y evidencias verificables.
 
 ## Controles implementados
 
-| Control | Herramienta |
-|---|---|
-| Secret scanning | Gitleaks |
-| SAST | Semgrep |
-| SCA | Trivy |
-| IaC | Trivy |
-| Evaluacion DAST | OWASP ZAP + Python |
-| Container security | Trivy |
-| Pruebas funcionales | Python unittest |
+| Control | Herramienta | Entorno |
+|---|---|---|
+| Secret scanning | Gitleaks | Local |
+| SAST | Semgrep | Local |
+| SCA | Trivy | Local |
+| IaC | Trivy | Local |
+| Evaluación DAST | OWASP ZAP + Python | Local |
+| Container security | Trivy | Local |
+| Pruebas funcionales | Python unittest | Local y CI |
 
-## Mejoras de la v0.2
+## Evolución del proyecto
 
-- Integracion de una aplicacion Flask.
-- Politica central de seguridad mediante YAML.
-- Validacion de la politica de seguridad.
-- Comportamiento fail-closed.
-- Evaluacion de informes DAST.
-- Verificacion de integridad mediante SHA-256.
-- Investigacion documentada de vulnerabilidades.
-- Procedimiento de gestion de excepciones.
+### v0.1
+- Integración inicial de seis controles.
+- Decisión centralizada mediante Bash.
+
+### v0.2
+- Aplicación Flask.
+- Política centralizada mediante YAML.
+- Pruebas funcionales.
+
+### v0.3
+- Ejecución individual de controles.
+- Informes CSV.
+- Clasificación PASS, FAIL, ERROR y SKIPPED.
+- Medición de tiempos.
+
+### v0.4
+- Integración continua mediante GitHub Actions.
+- Protección de la rama develop-v0.4.
+- Validación obligatoria de Pull Requests.
+- Cinco pruebas funcionales.
+- Seis pruebas de regresión.
+- Conservación de informes durante 14 días.
 
 ## Resultados verificados
 
-- Cinco pruebas funcionales superadas.
-- Bloqueo ante informes DAST invalidos.
-- Bloqueo ante severidades Medium y High en DAST.
-- Deteccion de modificaciones en evidencias.
-- Bloqueo ante una politica de seguridad invalida.
-- Contenedor ejecutado con usuario no root.
+- Bloqueo de integración ante una prueba fallida.
+- Recuperación tras corregir el cambio.
+- Conservación de evidencias incluso ante fallos.
+- Validación automática de pruebas de regresión.
 
-## Estado actual
+## Limitaciones
 
-El Security Gate mantiene el bloqueo por vulnerabilidades
-pendientes en la imagen Docker.
+La integración continua ejecuta actualmente uno de
+los siete controles del Security Gate, además de
+las pruebas de regresión.
 
-El proyecto es un laboratorio educativo y no constituye
-una autorizacion de despliegue en produccion.
+Los seis controles restantes requieren integración
+en GitHub Actions.
 
-## Documentacion
+La validación parcial no autoriza despliegues
+en producción.
 
+## Documentación
+
+- [Diagnóstico](docs/DIAGNOSTICO.md)
 - [Incidencias](docs/INCIDENCIAS.md)
-- [Gestion de excepciones](docs/EXCEPCIONES.md)
+- [Gestión de excepciones](docs/EXCEPCIONES.md)
 - [Limitaciones](docs/LIMITACIONES.md)
-
-## Proxima version: v0.3
-
-- Ejecucion individual de controles.
-- Diagnostico detallado de resultados.
-- Distincion entre vulnerabilidades y errores de ejecucion.
-- Informes individuales.
-- Medicion de tiempos.
-- Mejora de la trazabilidad.
+- [Hoja de ruta](docs/ROADMAP.md)
 
 ## Uso responsable
 
-Proyecto exclusivamente educativo y defensivo,
-destinado a entornos propios o autorizados.
+Proyecto educativo y defensivo destinado a
+entornos propios o autorizados.
