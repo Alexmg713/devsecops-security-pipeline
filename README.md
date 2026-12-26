@@ -70,6 +70,8 @@ en producción.
 
 ## Documentación
 
+- [Integración continua](.github/workflows/ci.yml)
+
 - [Diagnóstico](docs/DIAGNOSTICO.md)
 - [Incidencias](docs/INCIDENCIAS.md)
 - [Gestión de excepciones](docs/EXCEPCIONES.md)
